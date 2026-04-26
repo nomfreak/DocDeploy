@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Faculty — By Experience Level</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --accent: #c0392b;
+    --gold: #b8860b;
+    --slate: #4a5568;
+    --rule: #c8bfaa;
+    --light-sage: #e8f0e8;
+
+    --l1: #2e7d4f;
+    --l1-bg: #e8f5ee;
+    --l1-border: #b0d8be;
+
+    --l2: #b8600a;
+    --l2-bg: #fdf2e8;
+    --l2-border: #f0cca0;
+
+    --l3: #5a3a8a;
+    --l3-bg: #f0ebfa;
+    --l3-border: #d0b8f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── MASTHEAD ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    border-bottom: 4px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 39px,
+      rgba(255,255,255,0.04) 39px, rgba(255,255,255,0.04) 40px
+    );
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+    position: relative;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--paper);
+    position: relative;
+  }
+
+  .subtitle {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: rgba(245,240,232,0.65);
+    font-weight: 300;
+  }
+
+  /* ── LEVEL TAB NAV ── */
+  .level-nav {
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .level-tab {
+    padding: 0.85rem 1.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--slate);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    position: relative;
+    top: 1px;
+  }
+
+  .level-tab:hover { color: var(--ink); }
+  .level-tab.active-l1 { color: var(--l1); border-bottom-color: var(--l1); }
+  .level-tab.active-l2 { color: var(--l2); border-bottom-color: var(--l2); }
+  .level-tab.active-l3 { color: var(--l3); border-bottom-color: var(--l3); }
+  .level-tab.active-all { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── MAIN ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  /* ── LEVEL PANELS ── */
+  .level-panel { display: none; }
+  .level-panel.visible { display: block; }
+
+  /* All-view stacking */
+  .all-view .level-panel { display: block; }
+  .all-view .level-panel + .level-panel {
+    margin-top: 3rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 3rem;
+  }
+
+  /* Level intro banner */
+  .level-banner {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border-left: 4px solid;
+  }
+
+  .banner-l1 { background: var(--l1-bg); border-color: var(--l1); }
+  .banner-l2 { background: var(--l2-bg); border-color: var(--l2); }
+  .banner-l3 { background: var(--l3-bg); border-color: var(--l3); }
+
+  .banner-badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 60px;
+    text-align: center;
+  }
+
+  .badge-l1 { color: var(--l1); }
+  .badge-l2 { color: var(--l2); }
+  .badge-l3 { color: var(--l3); }
+
+  .banner-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .banner-text p { font-size: 0.88rem; color: var(--slate); max-width: 680px; line-height: 1.6; }
+
+  .banner-tools {
+    margin-top: 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tools-l1 { color: var(--l1); }
+  .tools-l2 { color: var(--l2); }
+  .tools-l3 { color: var(--l3); }
+
+  /* Section labels */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+  .section-label::before, .section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+  .section-label span {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--slate);
+    white-space: nowrap;
+    padding: 0 0.5rem;
+  }
+
+  /* ── ACTIVITY GRID ── */
+  .activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .activity-card {
+    background: white;
+    border: 1px solid var(--rule);
+    border-top: 3px solid;
+    padding: 1.5rem;
+    position: relative;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .activity-card:hover {
+    box-shadow: 0 6px 24px rgba(26,26,46,0.10);
+    transform: translateY(-2px);
+  }
+
+  .card-l1 { border-top-color: var(--l1); }
+  .card-l2 { border-top-color: var(--l2); }
+  .card-l3 { border-top-color: var(--l3); }
+
+  .card-num {
+    position: absolute;
+    top: 1rem; right: 1.25rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(26,26,46,0.05);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .card-icon { font-size: 1.4rem; margin-bottom: 0.6rem; display: block; line-height: 1; }
+
+  .card-tag {
+    font-size: 0.63rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    margin-bottom: 0.6rem;
+  }
+
+  .tag-l1 { background: var(--l1-bg); color: var(--l1); }
+  .tag-l2 { background: var(--l2-bg); color: var(--l2); }
+  .tag-l3 { background: var(--l3-bg); color: var(--l3); }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.65rem;
+    color: var(--ink);
+  }
+
+  .card-desc { font-size: 0.87rem; color: var(--slate); line-height: 1.65; }
+
+  .prompt-block {
+    background: var(--cream);
+    border-left: 2px solid var(--rule);
+    padding: 0.7rem 0.9rem;
+    margin-top: 0.85rem;
+    font-size: 0.78rem;
+    color: var(--slate);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .prompt-block::before {
+    content: 'Try →';
+    display: block;
+    font-style: normal;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    color: var(--gold);
+  }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.85rem; }
+
+  .chip {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.18rem 0.55rem;
+    border-radius: 2px;
+    border: 1px solid;
+  }
+
+  .chip-l1 { background: var(--l1-bg); color: var(--l1); border-color: var(--l1-border); }
+  .chip-l2 { background: var(--l2-bg); color: var(--l2); border-color: var(--l2-border); }
+  .chip-l3 { background: var(--l3-bg); color: var(--l3); border-color: var(--l3-border); }
+
+  .card-details { border-top: 1px solid var(--rule); padding-top: 0.8rem; margin-top: 0.8rem; }
+  .detail-row { display: flex; gap: 0.5rem; margin-bottom: 0.35rem; font-size: 0.81rem; }
+  .detail-label { font-weight: 500; color: var(--ink); min-width: 90px; flex-shrink: 0; }
+  .detail-value { color: var(--slate); }
+
+  /* Wide card */
+  .activity-card.wide { grid-column: 1 / -1; }
+
+  .wide-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 0.75rem;
+  }
+
+  .wide-list { list-style: none; margin-top: 0.5rem; }
+  .wide-list li {
+    font-size: 0.83rem;
+    color: var(--slate);
+    padding: 0.38rem 0 0.38rem 1rem;
+    border-bottom: 1px dashed var(--rule);
+    position: relative;
+  }
+  .wide-list li::before { content: '—'; position: absolute; left: 0; color: var(--rule); }
+
+  .wide-list-title {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+  }
+
+  /* Tips */
+  .tips-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--rule);
+    margin-top: 3rem;
+  }
+
+  .tip-col { padding: 1.25rem 1.5rem; border-right: 1px solid var(--rule); }
+  .tip-col:last-child { border-right: none; }
+  .tip-col h4 {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .tip-l1 h4 { color: var(--l1); }
+  .tip-l2 h4 { color: var(--l2); }
+  .tip-l3 h4 { color: var(--l3); }
+  .tip-col p { font-size: 0.83rem; color: var(--slate); line-height: 1.6; }
+
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.4);
+    text-align: center;
+    padding: 1.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    margin-top: 4rem;
+  }
+
+  @media (max-width: 640px) {
+    .activity-card.wide { grid-column: 1; }
+    .wide-inner { grid-template-columns: 1fr; }
+    .tips-strip { grid-template-columns: 1fr; }
+    .tip-col { border-right: none; border-bottom: 1px solid var(--rule); }
+    .level-tab { padding: 0.7rem 0.9rem; font-size: 0.68rem; }
+    .banner-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Faculty Development Resource</p>
+  <h1>AI Skill-Building by Experience Level</h1>
+  <p class="subtitle">Pick your starting point — from first prompts to custom tools to interactive course materials</p>
+</header>
+
+<div class="level-nav">
+  <button class="level-tab" data-level="all"  onclick="setLevel('all')">All Levels</button>
+  <button class="level-tab" data-level="1"    onclick="setLevel('1')">● Level 1 &nbsp;·&nbsp; Getting Started</button>
+  <button class="level-tab" data-level="2"    onclick="setLevel('2')">● Level 2 &nbsp;·&nbsp; Building Tools</button>
+  <button class="level-tab" data-level="3"    onclick="setLevel('3')">● Level 3 &nbsp;·&nbsp; Advanced</button>
+</div>
+
+<main id="main-content">
+
+  <!-- ══════════ LEVEL 1 ══════════ -->
+  <div class="level-panel" id="panel-1">
+    <div class="level-banner banner-l1">
+      <div class="banner-badge badge-l1">1</div>
+      <div class="banner-text">
+        <h2>Getting Started with AI</h2>
+        <p>No special tools or accounts needed beyond a free AI chat interface. These activities build comfort with prompting and show how quickly AI can generate useful course materials — content you'd normally spend hours writing yourself.</p>
+        <p class="banner-tools tools-l1">✦ Any AI chatbot &nbsp;·&nbsp; Claude &nbsp;·&nbsp; ChatGPT &nbsp;·&nbsp; Gemini &nbsp;·&nbsp; Suno &nbsp;·&nbsp; DALL·E / Midjourney / Adobe Firefly</p>
+      </div>
+    </div>
+
+    <div class="activity-grid">
+
+      <div class="activity-card card-l1">
+        <span class="card-num">1</span>
+        <span class="card-icon">📋</span>
+        <span class="card-tag tag-l1">Level 1 · Getting Started</span>
+        <h3 class="card-title">Create Assignment Instructions</h3>
+        <p class="card-desc">Prompt AI to draft full assignment instructions including purpose, steps, deliverables, and submission details. Edit the output, then reflect on what it got right and what needed your professional expertise to improve.</p>
+        <div class="chip-row">
+          <span class="chip chip-l1">Claude</span>
+          <span class="chip chip-l1">ChatGPT</span>
+          <span class="chip chip-l1">Gemini</span>
+        </div>
+        <div class="prompt-block">"Write assignment instructions for a 300-level nutrition course. Students analyze a 3-day food record for a fictional college athlete. Include purpose, steps, and a 1-page written reflection."</div>
+      </div>
+
+      <div class="activity-card card-l1">
+        <span class="card-num">2</span>
+        <span class="card-icon">🥗</span>
+        <span class="card-tag tag-l1">Level 1 · Getting Started</span>
+        <h3 class="card-title">Generate a Sample Meal Plan</h3>
+        <p class="card-desc">Ask AI to create a realistic meal plan for a specific population — a pregnant woman in the first trimester, an older adult with renal disease, a vegan adolescent athlete. Use it for critique, counseling practice, or cultural evaluation exercises.</p>
+        <div class="chip-row">
+          <span class="chip chip-l1">Claude</span>
+          <span class="chip chip-l1">ChatGPT</span>
+        </div>
+        <div class="prompt-block">"Create a 3-day meal plan for a 68-year-old woman with stage 3 CKD who follows a traditional Mexican diet. Include portion sizes and estimated nutrient totals."</div>
+      </div>
+
+      <div class="activity-card card-l1">
+        <span class="card-num">3</span>
+        <span class="card-icon">📁</span>
+        <span class="card-tag tag-l1">Level 1 · Getting Started</span>
+        <h3 class="card-title">Create Sample Case Data</h3>
+        <p class="card-desc">Generate realistic but fictional patient or client data — diet histories, lab values, intake logs, food frequency questionnaires — for case studies or practicum prep without any HIPAA concerns.</p>
+        <div class="chip-row">
+          <span class="chip chip-l1">Claude</span>
+          <span class="chip chip-l1">ChatGPT</span>
+        </div>
+        <div class="prompt-block">"Generate a fictional 24-hour dietary recall for a 45-year-old male with type 2 diabetes, low health literacy, and limited food access. Include realistic food choices and portions."</div>
+      </div>
+
+      <div class="activity-card card-l1">
+        <span class="card-num">4</span>
+        <span class="card-icon">📊</span>
+        <span class="card-tag tag-l1">Level 1 · Getting Started</span>
+        <h3 class="card-title">Create an Evaluation Rubric</h3>
+        <p class="card-desc">Describe an assignment to AI and ask it to generate a detailed grading rubric with performance levels. Compare AI's rubric to your own, note alignment with your learning objectives, and combine the best of both.</p>
+        <div class="chip-row">
+          <span class="chip chip-l1">Claude</span>
+          <span class="chip chip-l1">ChatGPT</span>
+        </div>
+        <div class="prompt-block">"Create a 4-level rubric (exemplary, proficient, developing, beginning) for evaluating a student's written nutrition assessment of a community food access program."</div>
+      </div>
+
+      <div class="activity-card card-l1">
+        <span class="card-num">5</span>
+        <span class="card-icon">💭</span>
+        <span class="card-tag tag-l1">Level 1 · Getting Started</span>
+        <h3 class="card-title">Write Reflection Questions</h3>
+        <p class="card-desc">Ask AI to generate reflective prompts for any assignment or activity. Specify the cognitive level — descriptive, analytical, evaluative — and the professional context. Curate and customize the best of what it produces.</p>
+        <div class="chip-row">
+          <span class="chip chip-l1">Claude</span>
+          <span class="chip chip-l1">ChatGPT</span>
+        </div>
+        <div class="prompt-block">"Generate 6 reflection questions for dietetic students after a motivational interviewing practice session with a peer. Include questions at Bloom's levels: remember, analyze, and evaluate."</div>
+      </div>
+
+      <div class="activity-card card-l1">
+        <span class="card-num">6</span>
+        <span class="card-icon">🎯</span>
+        <span class="card-tag tag-l1">Level 1 · Getting Started</span>
+        <h3 class="card-title">Generate Learning Objectives</h3>
+        <p class="card-desc">Describe an activity or module and ask AI to write measurable learning objectives using action verbs. Then ask it to align them to your existing course outcomes — AI can surface connections and flag gaps you might not have noticed.</p>
+        <div class="chip-row">
+          <span class="chip chip-l1">Claude</span>
+          <span class="chip chip-l1">ChatGPT</span>
+        </div>
+        <div class="prompt-block">"Write 4 measurable learning objectives for a class activity where students evaluate an AI-generated meal plan for cultural accuracy and nutritional adequacy. Use Bloom's taxonomy action verbs."</div>
+      </div>
+
+      <div class="activity-card card-l1">
+        <span class="card-num">7</span>
+        <span class="card-icon">🎵</span>
+        <span class="card-tag tag-l1">Level 1 · Getting Started</span>
+        <h3 class="card-title">Make a Course Song on Suno</h3>
+        <p class="card-desc">Use Suno.ai to generate a memorable song about a nutrition concept, dietary guideline, or course theme. Write lyrics with ChatGPT's help and experiment with genres. Great for icebreakers, review activities, or just proving that AI is surprisingly capable.</p>
+        <div class="chip-row">
+          <span class="chip chip-l1">Suno.ai</span>
+          <span class="chip chip-l1">ChatGPT</span>
+        </div>
+        <div class="prompt-block">Step 1 → ChatGPT: "Write a 60-second song about the components of energy balance in the style of an 80s pop song."<br><br>Step 2 → Suno: paste lyrics + set genre to "upbeat 80s synth pop"</div>
+      </div>
+
+      <div class="activity-card card-l1">
+        <span class="card-num">8</span>
+        <span class="card-icon">🖼️</span>
+        <span class="card-tag tag-l1">Level 1 · Getting Started</span>
+        <h3 class="card-title">Image Generation: One Prompt, Multiple Tools</h3>
+        <p class="card-desc">Write one descriptive prompt and run it through 2–3 different AI image generators. Compare the outputs for accuracy, bias, diversity of representation, and educational usefulness — a quick, eye-opening exercise in how differently models interpret the same idea.</p>
+        <div class="chip-row">
+          <span class="chip chip-l1">DALL·E</span>
+          <span class="chip chip-l1">Midjourney</span>
+          <span class="chip chip-l1">Adobe Firefly</span>
+          <span class="chip chip-l1">Ideogram</span>
+        </div>
+        <div class="prompt-block">"A community dietitian working with a diverse group of families at a food pantry in an urban neighborhood. Photorealistic, warm lighting."<br><br>→ Run the same prompt in each tool. Compare: Who is represented? What's missing? What assumptions did each model make?</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ LEVEL 2 ══════════ -->
+  <div class="level-panel" id="panel-2">
+    <div class="level-banner banner-l2">
+      <div class="banner-badge badge-l2">2</div>
+      <div class="banner-text">
+        <h2>Building AI-Powered Tools</h2>
+        <p>Ready to move beyond chat? These activities involve creating custom AI tools your students actually use — bots, podcasts, videos, and visual knowledge maps. Each requires a new platform but no coding whatsoever.</p>
+        <p class="banner-tools tools-l2">✦ Claude Projects &nbsp;·&nbsp; NotebookLM &nbsp;·&nbsp; Invideo / HeyGen / Synthesia &nbsp;·&nbsp; Napkin.ai &nbsp;·&nbsp; Miro AI &nbsp;·&nbsp; Whimsical</p>
+      </div>
+    </div>
+
+    <div class="activity-grid">
+
+      <div class="activity-card wide card-l2">
+        <span class="card-num">9</span>
+        <span class="card-icon">🤖</span>
+        <span class="card-tag tag-l2">Level 2 · Building Tools</span>
+        <h3 class="card-title">Build a Bot or Agent for Your Course</h3>
+        <div class="wide-inner">
+          <div>
+            <p class="card-desc">Use Claude Projects, a CustomGPT, or a detailed system prompt to create a specialized bot with a defined role, knowledge base, and communication style. The bot can serve as a stakeholder, practice client, study guide, or feedback tool that students interact with as part of an assignment.</p>
+            <div class="card-details">
+              <div class="detail-row"><span class="detail-label">Faculty builds:</span><span class="detail-value">Persona prompt with role, constraints, knowledge limits, and tone</span></div>
+              <div class="detail-row"><span class="detail-label">Students do:</span><span class="detail-value">Interact with the bot and submit a reflection, brief, or transcript analysis</span></div>
+              <div class="detail-row"><span class="detail-label">Platforms:</span><span class="detail-value">Claude Projects · CustomGPT · Poe · System prompt in any chat UI</span></div>
+            </div>
+          </div>
+          <div>
+            <p class="wide-list-title">Bot Ideas for Nutrition &amp; Dietetics</p>
+            <ul class="wide-list">
+              <li>Stakeholder: food pantry director, WIC participant, public health official</li>
+              <li>Counseling client with specific health history and readiness stage</li>
+              <li>Writing feedback bot that asks questions instead of giving corrections</li>
+              <li>Hiring interview bot with embedded illegal questions to identify</li>
+              <li>Multi-perspective field bot: clinical, community, food service, policy lenses</li>
+              <li>Motivational interviewing practice client</li>
+              <li>Study guide bot trained on your course readings via NotebookLM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="activity-card card-l2">
+        <span class="card-num">10</span>
+        <span class="card-icon">🎙️</span>
+        <span class="card-tag tag-l2">Level 2 · Building Tools</span>
+        <h3 class="card-title">NotebookLM: Make a Course Podcast</h3>
+        <p class="card-desc">Upload your course readings, syllabi, or case materials into Google NotebookLM and use its Audio Overview to generate a podcast-style conversation between two AI hosts summarizing the content. Share it as a pre-class or exam review tool — then have students evaluate its accuracy.</p>
+        <div class="chip-row">
+          <span class="chip chip-l2">NotebookLM</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">How to:</span><span class="detail-value">Upload 3–5 PDFs → Audio Overview → Generate → share link with class</span></div>
+          <div class="detail-row"><span class="detail-label">Student task:</span><span class="detail-value">Listen and flag inaccuracies, missing nuance, or oversimplifications</span></div>
+        </div>
+      </div>
+
+      <div class="activity-card card-l2">
+        <span class="card-num">11</span>
+        <span class="card-icon">🎬</span>
+        <span class="card-tag tag-l2">Level 2 · Building Tools</span>
+        <h3 class="card-title">Make a Video Overview of a Topic</h3>
+        <p class="card-desc">Use an AI video tool to turn a script or bullet points into a narrated video with slides or an AI avatar. Create a 3–5 minute explainer on a complex topic, then have students critique its accuracy as a class activity.</p>
+        <div class="chip-row">
+          <span class="chip chip-l2">Invideo AI</span>
+          <span class="chip chip-l2">HeyGen</span>
+          <span class="chip chip-l2">Synthesia</span>
+        </div>
+        <div class="prompt-block">Write script in Claude first: "Write a 3-minute explainer on social determinants of food insecurity for undergrad nutrition students. Plain language, one concrete example per point."<br><br>→ Paste into Invideo AI or HeyGen to generate the video.</div>
+      </div>
+
+      <div class="activity-card card-l2">
+        <span class="card-num">12</span>
+        <span class="card-icon">🗺️</span>
+        <span class="card-tag tag-l2">Level 2 · Building Tools</span>
+        <h3 class="card-title">Make a Mind Map + Share Your Notebook</h3>
+        <p class="card-desc">Use AI to generate a visual mind map of a course concept, then share your NotebookLM notebook with students as a living study resource. The combination of visual structure and a queryable document set creates a powerful self-directed learning tool.</p>
+        <div class="chip-row">
+          <span class="chip chip-l2">Napkin.ai</span>
+          <span class="chip chip-l2">Miro AI</span>
+          <span class="chip chip-l2">NotebookLM</span>
+          <span class="chip chip-l2">Whimsical</span>
+        </div>
+        <div class="prompt-block">In Claude: "Create a hierarchical outline of the Nutrition Care Process with all sub-steps and key considerations at each stage."<br><br>→ Paste into Napkin.ai to auto-generate a visual map → share alongside your NotebookLM notebook link.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════ LEVEL 3 ══════════ -->
+  <div class="level-panel" id="panel-3">
+    <div class="level-banner banner-l3">
+      <div class="banner-badge badge-l3">3</div>
+      <div class="banner-text">
+        <h2>Advanced: Interactive Tools, Slides &amp; HTML</h2>
+        <p>Use AI to produce polished, shareable, and interactive outputs — HTML pages, dynamic charts, and multi-tool presentation decks. No prior coding required; AI writes the technical layer, you provide the content and context.</p>
+        <p class="banner-tools tools-l3">✦ Claude Artifacts &nbsp;·&nbsp; ChatGPT &nbsp;·&nbsp; Gamma &nbsp;·&nbsp; Beautiful.ai &nbsp;·&nbsp; Canva AI &nbsp;·&nbsp; Tome &nbsp;·&nbsp; Plus AI &nbsp;·&nbsp; Netlify Drop</p>
+      </div>
+    </div>
+
+    <div class="activity-grid">
+
+      <div class="activity-card card-l3">
+        <span class="card-num">13</span>
+        <span class="card-icon">📈</span>
+        <span class="card-tag tag-l3">Level 3 · Advanced</span>
+        <h3 class="card-title">Generate an Interactive Chart</h3>
+        <p class="card-desc">Ask AI to write HTML/JavaScript code for an interactive data visualization — a bar chart of nutrient comparisons, a line chart of population trends, or a clickable food environment map. Paste the code and open it in a browser. No coding knowledge needed.</p>
+        <div class="chip-row">
+          <span class="chip chip-l3">Claude</span>
+          <span class="chip chip-l3">ChatGPT</span>
+          <span class="chip chip-l3">Chart.js</span>
+        </div>
+        <div class="prompt-block">"Write self-contained HTML using Chart.js: an interactive grouped bar chart comparing average nutrient intake (calories, protein, fiber, sodium) across 4 age groups. Include hover tooltips and a legend."</div>
+      </div>
+
+      <div class="activity-card card-l3">
+        <span class="card-num">14</span>
+        <span class="card-icon">🌐</span>
+        <span class="card-tag tag-l3">Level 3 · Advanced</span>
+        <h3 class="card-title">Build a Mini Website or Resource Page</h3>
+        <p class="card-desc">Use AI to generate a complete single-file HTML page — a course module, case study summary, policy brief, or student reference guide. Drop the file into your LMS or host it free with Netlify Drop. No web experience needed at all.</p>
+        <div class="chip-row">
+          <span class="chip chip-l3">Claude Artifacts</span>
+          <span class="chip chip-l3">ChatGPT</span>
+          <span class="chip chip-l3">Netlify Drop</span>
+        </div>
+        <div class="prompt-block">"Build a single-file HTML reference page for dietetic interns summarizing NCP steps with expandable sections, key questions to ask at each step, and common documentation pitfalls."</div>
+      </div>
+
+      <div class="activity-card card-l3">
+        <span class="card-num">15</span>
+        <span class="card-icon">🪟</span>
+        <span class="card-tag tag-l3">Level 3 · Advanced</span>
+        <h3 class="card-title">Use the Claude HTML Artifact Viewer</h3>
+        <p class="card-desc">Claude can render HTML directly in the chat window as a live preview — no browser or file saving needed. Use this to prototype case study pages, patient education materials, or evaluation tools and demonstrate the result live during a faculty workshop.</p>
+        <div class="chip-row">
+          <span class="chip chip-l3">Claude.ai</span>
+        </div>
+        <div class="card-details">
+          <div class="detail-row"><span class="detail-label">How to:</span><span class="detail-value">Ask Claude to "build this as a viewable HTML artifact" — it renders live in the sidebar</span></div>
+          <div class="detail-row"><span class="detail-label">Best for:</span><span class="detail-value">Faculty workshops — build something together and show the instant result in the room</span></div>
+        </div>
+      </div>
+
+      <div class="activity-card wide card-l3">
+        <span class="card-num">16</span>
+        <span class="card-icon">🖥️</span>
+        <span class="card-tag tag-l3">Level 3 · Advanced</span>
+        <h3 class="card-title">Make Slides with AI — Tool Comparison</h3>
+        <div class="wide-inner">
+          <div>
+            <p class="card-desc">Generate a presentation on any topic using multiple AI slide tools, then compare the outputs for design quality, content accuracy, and ease of editing. A great faculty workshop exercise: bring three versions of the same presentation and debate which works best for your teaching context.</p>
+            <div class="chip-row">
+              <span class="chip chip-l3">Gamma</span>
+              <span class="chip chip-l3">Beautiful.ai</span>
+              <span class="chip chip-l3">Canva AI</span>
+              <span class="chip chip-l3">Tome</span>
+              <span class="chip chip-l3">Plus AI</span>
+            </div>
+            <div class="prompt-block">Same prompt in each tool: "Create a 10-slide presentation on food insecurity screening in clinical dietetics. Audience: 2nd-year dietetic interns. Include real statistics, a case example, and a discussion question on each slide."</div>
+          </div>
+          <div>
+            <p class="wide-list-title">What to Compare Across Tools</p>
+            <ul class="wide-list">
+              <li>Content accuracy — did it get the facts right?</li>
+              <li>Design quality — does it look professional?</li>
+              <li>Ease of editing — how quickly can you customize it?</li>
+              <li>Image choices — relevant, appropriate, and diverse?</li>
+              <li>Slide structure — does the flow work for teaching?</li>
+              <li>Export options — compatible with PowerPoint or Google Slides?</li>
+              <li>Time to usable result — which took least effort to reach a good product?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Step-by-step instructions banner -->
+  <div style="background:#1a1a2e; border:1px solid #c8bfaa; padding:1.1rem 1.5rem; margin-top:2.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+    <div>
+      <p style="font-size:0.65rem; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:#b8860b; margin-bottom:0.3rem;">Ready to try one?</p>
+      <p style="font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:#f5f0e8; margin:0;">Step-by-step instructions for every activity</p>
+      <p style="font-size:0.8rem; color:rgba(245,240,232,0.5); margin-top:0.25rem;">Pick an activity, open the guide, and work through it at your own pace.</p>
+    </div>
+    <a href="activity-instructions.html" target="_blank" style="background:#ba0c2f; color:#f5f0e8; padding:0.6rem 1.4rem; font-family:'DM Sans',sans-serif; font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; text-decoration:none; border-radius:2px; white-space:nowrap; flex-shrink:0;">Open Activity Guide →</a>
+  </div>
+
+  <!-- Tips strip — always visible -->
+  <div class="tips-strip">
+    <div class="tip-col tip-l1">
+      <h4>Starting at Level 1</h4>
+      <p>Pick one activity that maps to something you already assign. Try it this week. The fastest on-ramp: generate a rubric for an existing assignment in under 5 minutes.</p>
+    </div>
+    <div class="tip-col tip-l2">
+      <h4>Moving to Level 2</h4>
+      <p>The NotebookLM podcast is a great first Level 2 project — impressive, low-risk, and students love it for review. Start bot-building with a simple study guide persona before trying something more complex.</p>
+    </div>
+    <div class="tip-col tip-l3">
+      <h4>Going to Level 3</h4>
+      <p>Let Claude write the code — you focus on the content. The artifact viewer is perfect for live workshop demos: ask Claude to build something and watch it render in real time in front of the group.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  AI Skill-Building for Faculty &nbsp;·&nbsp; Three-Level Progression &nbsp;·&nbsp; Nutrition, Dietetics &amp; Health Sciences
+</footer>
+
+<script>
+  function setLevel(level) {
+    const tabs   = document.querySelectorAll('.level-tab');
+    const panels = document.querySelectorAll('.level-panel');
+    const main   = document.getElementById('main-content');
+
+    // Reset tabs
+    tabs.forEach(t => t.classList.remove('active-l1','active-l2','active-l3','active-all'));
+
+    // Activate selected tab
+    const activeTab = document.querySelector(`[data-level="${level}"]`);
+    activeTab.classList.add(level === 'all' ? 'active-all' : `active-l${level}`);
+
+    // Show panels
+    if (level === 'all') {
+      main.classList.add('all-view');
+      panels.forEach(p => p.classList.add('visible'));
+    } else {
+      main.classList.remove('all-view');
+      panels.forEach(p => p.classList.remove('visible'));
+      const target = document.getElementById(`panel-${level}`);
+      if (target) target.classList.add('visible');
+    }
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Default view
+  setLevel('1');
+</script>
+
+</body>
+</html>

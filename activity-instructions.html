@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Activity Instructions — Faculty Workshop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #1a1a2e;
+    --paper:  #f5f0e8;
+    --cream:  #ede8dc;
+    --accent: #ba0c2f;
+    --gold:   #b8860b;
+    --sage:   #5a7a5a;
+    --slate:  #4a5568;
+    --rule:   #c8bfaa;
+    --white:  #ffffff;
+    --l1: #2e7d4f;
+    --l2: #b8600a;
+    --l3: #5a3a8a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ── SCREEN NAV HEADER ── */
+  .screen-header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.5rem 2rem;
+    border-bottom: 4px solid var(--accent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .screen-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+  }
+
+  .screen-header p {
+    font-size: 0.78rem;
+    color: rgba(245,240,232,0.5);
+    margin-top: 0.2rem;
+  }
+
+  .level-jump {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .jump-btn {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    text-decoration: none;
+    border: 1px solid;
+    transition: opacity 0.2s;
+  }
+
+  .jump-btn:hover { opacity: 0.75; }
+  .jl1 { background: rgba(46,125,79,0.15); border-color: var(--l1); color: var(--l1); }
+  .jl2 { background: rgba(184,96,10,0.15); border-color: var(--l2); color: var(--l2); }
+  .jl3 { background: rgba(90,58,138,0.15); border-color: var(--l3); color: var(--l3); }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 5rem;
+  }
+
+  /* ── LEVEL DIVIDER ── */
+  .level-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0 1.5rem;
+  }
+
+  .level-divider::before, .level-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+
+  .level-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .lb-l1 { background: rgba(46,125,79,0.08); border-color: var(--l1); color: var(--l1); }
+  .lb-l2 { background: rgba(184,96,10,0.08); border-color: var(--l2); color: var(--l2); }
+  .lb-l3 { background: rgba(90,58,138,0.08); border-color: var(--l3); color: var(--l3); }
+
+  /* ── ACTIVITY CARD ── */
+  .activity {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-top: 3px solid;
+    margin-bottom: 1.5rem;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .act-l1 { border-top-color: var(--l1); }
+  .act-l2 { border-top-color: var(--l2); }
+  .act-l3 { border-top-color: var(--l3); }
+
+  .act-header {
+    padding: 1rem 1.25rem 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .act-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+  .act-meta {}
+
+  .act-tag {
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+  }
+
+  .tag-l1 { background: rgba(46,125,79,0.1);  color: var(--l1); }
+  .tag-l2 { background: rgba(184,96,10,0.1);  color: var(--l2); }
+  .tag-l3 { background: rgba(90,58,138,0.1); color: var(--l3); }
+
+  .act-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .act-subtitle {
+    font-size: 0.82rem;
+    color: var(--slate);
+    margin-top: 0.2rem;
+  }
+
+  /* Tools needed */
+  .tools-bar {
+    background: var(--cream);
+    padding: 0.4rem 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .tools-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .tool-chip {
+    font-size: 0.68rem;
+    font-weight: 500;
+    padding: 0.15rem 0.55rem;
+    border-radius: 2px;
+    background: var(--white);
+    border: 1px solid var(--rule);
+    color: var(--slate);
+  }
+
+  /* Body */
+  .act-body {
+    padding: 1.1rem 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .act-body.single-col { grid-template-columns: 1fr; }
+
+  /* Steps */
+  .steps-col h3 {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.6rem;
+  }
+
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  ol.steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  ol.steps li::before {
+    content: counter(step);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.65rem;
+    font-weight: 500;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .act-l1 ol.steps li::before { background: var(--l1); }
+  .act-l2 ol.steps li::before { background: var(--l2); }
+  .act-l3 ol.steps li::before { background: var(--l3); }
+
+  /* Prompt box */
+  .prompt-box {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 0.7rem 0.9rem;
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--slate);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .prompt-box::before {
+    content: 'Sample Prompt →';
+    display: block;
+    font-style: normal;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  /* Reflect col */
+  .reflect-col h3 {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.6rem;
+  }
+
+  .reflect-q {
+    font-size: 0.84rem;
+    color: var(--ink);
+    line-height: 1.5;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--rule);
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+
+  .reflect-q::before {
+    content: '?';
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    width: 14px;
+  }
+
+  .write-lines {
+    margin-top: 0.75rem;
+  }
+
+  .write-line {
+    border-bottom: 1px solid var(--rule);
+    height: 1.6rem;
+    margin-bottom: 0.1rem;
+  }
+
+  /* Tips box */
+  .tips-box {
+    background: rgba(184,134,11,0.06);
+    border: 1px solid rgba(184,134,11,0.3);
+    border-radius: 2px;
+    padding: 0.65rem 0.85rem;
+    margin-top: 0.75rem;
+  }
+
+  .tips-box h4 {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+
+  .tips-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .tips-box li {
+    font-size: 0.8rem;
+    color: var(--slate);
+    padding-left: 0.75rem;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .tips-box li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .screen-header { display: none; }
+    body { background: #fff; }
+    main { padding: 0.3in; max-width: 100%; }
+    .activity { margin-bottom: 0.3in; }
+    .level-divider { margin: 0.25in 0 0.15in; }
+  }
+
+  @media (max-width: 640px) {
+    .act-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="screen-header">
+  <h1>AI Activity Instructions — Faculty Workshop</h1>
+  <p>Choose any activity below and work through the steps at your own pace. Ask for help anytime.</p>
+  <div class="level-jump">
+    <a class="jump-btn jl1" href="#level1">↓ Level 1 · Getting Started</a>
+    <a class="jump-btn jl2" href="#level2">↓ Level 2 · Building Tools</a>
+    <a class="jump-btn jl3" href="#level3">↓ Level 3 · Advanced</a>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════ LEVEL 1 ══════════ -->
+<div class="level-divider" id="level1">
+  <div class="level-badge lb-l1">● Level 1 · Getting Started · Any AI Chatbot</div>
+</div>
+
+<!-- ACTIVITY 1 -->
+<div class="activity act-l1">
+  <div class="act-header">
+    <span class="act-icon">📋</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l1">Level 1 · 10 min</span>
+      <h2 class="act-title">Create Assignment Instructions</h2>
+      <p class="act-subtitle">Use AI to draft a complete set of instructions for an existing or new assignment.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">Log in to:</span>
+    <span class="tool-chip">gemini.google.com (@uga.edu)</span>
+    <span class="tool-chip">copilot.microsoft.com (MyID)</span>
+    <span class="tool-chip">claude.ai</span>
+    <span class="tool-chip">chatgpt.com</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Open the AI tool and start a new conversation.</li>
+        <li>Think of an assignment you already use or want to create. Note the course level, topic, and what students should produce.</li>
+        <li>Type or paste the prompt below, filling in your details.</li>
+        <li>Read the output. Does it match your intent? What's missing?</li>
+        <li>Follow up with a second prompt: <em>"Add a section on academic integrity and AI use."</em></li>
+        <li>Copy the final version into a Word doc and edit to make it yours.</li>
+      </ol>
+      <div class="prompt-box">
+        "Write assignment instructions for a [course level] course in [your subject]. Students will [describe task]. Include: purpose statement, step-by-step directions, deliverables, and a 1-paragraph reflection prompt. Tone: professional but approachable."
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">What did the AI get right that surprised you?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What required your expertise to fix or add?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">How would you use this in your course?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Be specific — course level, population, topic</li>
+          <li>Iterate: bad first output? Add more detail to your prompt</li>
+          <li>AI writes the draft; you make it accurate and yours</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY 2 -->
+<div class="activity act-l1">
+  <div class="act-header">
+    <span class="act-icon">🥗</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l1">Level 1 · 10 min</span>
+      <h2 class="act-title">Generate a Sample Meal Plan</h2>
+      <p class="act-subtitle">Produce a realistic fictional meal plan for a specific patient population — then use it for critique or counseling practice.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">Log in to:</span>
+    <span class="tool-chip">gemini.google.com (@uga.edu)</span>
+    <span class="tool-chip">copilot.microsoft.com (MyID)</span>
+    <span class="tool-chip">claude.ai</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Open the AI tool. Think of a patient population relevant to your course.</li>
+        <li>Type the prompt below with your chosen population details.</li>
+        <li>Review the output: check for nutritional accuracy, portion sizes, and cultural appropriateness.</li>
+        <li>Intentionally ask AI to make an error: <em>"Now modify this plan so it has 3 nutritional errors a student would need to find."</em></li>
+        <li>Save both versions — the original and the error version — for classroom use.</li>
+        <li>Bonus: ask AI to also generate a rubric for evaluating the plan.</li>
+      </ol>
+      <div class="prompt-box">
+        "Create a 3-day meal plan for a [age, condition, cultural background] patient. Include: breakfast, lunch, dinner, and snacks with portion sizes and approximate calorie and protein totals per day. Flag any foods that need preparation notes."
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">What errors or gaps did you spot in the AI output?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">How would students benefit from critiquing this plan?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What prompt change would improve the output most?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Specify cultural background and food preferences for better results</li>
+          <li>Always verify AI nutrient estimates against a reliable source</li>
+          <li>The "error version" is often more useful than the correct one</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY 3 -->
+<div class="activity act-l1">
+  <div class="act-header">
+    <span class="act-icon">📊</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l1">Level 1 · 10 min</span>
+      <h2 class="act-title">Create an Evaluation Rubric</h2>
+      <p class="act-subtitle">Generate a detailed grading rubric for any assignment — then compare it to your own standards.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">Log in to:</span>
+    <span class="tool-chip">gemini.google.com (@uga.edu)</span>
+    <span class="tool-chip">copilot.microsoft.com (MyID)</span>
+    <span class="tool-chip">claude.ai</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Think of an assignment you already grade or plan to create.</li>
+        <li>Type the prompt below with your assignment description.</li>
+        <li>Review the rubric. Does it capture what matters most in your field?</li>
+        <li>Ask AI to revise: <em>"Add a criterion for professional communication and remove [anything irrelevant]."</em></li>
+        <li>Ask AI to align it to your learning objectives: paste in your course objectives and say <em>"Map each rubric criterion to one of these objectives."</em></li>
+        <li>Export or copy into Word or Canvas for real use.</li>
+      </ol>
+      <div class="prompt-box">
+        "Create a 4-level rubric (Exemplary / Proficient / Developing / Beginning) for the following assignment: [describe assignment]. Include 4–5 criteria. Format as a table with specific, observable descriptors at each level."
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">Which criteria did AI include that you hadn't thought of?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What did it miss that your expertise tells you matters?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">Could you use this rubric as-is, or does it need significant revision?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Ask for a table format — easier to paste into Canvas or Word</li>
+          <li>Have AI generate the rubric AND the assignment at once</li>
+          <li>Ask: "What would distinguish an A from a B student on this?"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY 4 -->
+<div class="activity act-l1">
+  <div class="act-header">
+    <span class="act-icon">🎯</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l1">Level 1 · 10 min</span>
+      <h2 class="act-title">Generate Learning Objectives</h2>
+      <p class="act-subtitle">Produce measurable learning objectives for any activity, module, or assignment — aligned to Bloom's taxonomy.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">Log in to:</span>
+    <span class="tool-chip">gemini.google.com (@uga.edu)</span>
+    <span class="tool-chip">copilot.microsoft.com (MyID)</span>
+    <span class="tool-chip">claude.ai</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Pick a module, activity, or assignment in your course.</li>
+        <li>Type the prompt below, describing what the activity involves.</li>
+        <li>Review the objectives — are they measurable? Do they use strong action verbs?</li>
+        <li>Ask AI to map them to Bloom's levels: <em>"Label each objective with its Bloom's taxonomy level."</em></li>
+        <li>Bonus: paste in your existing course learning outcomes and ask AI to show alignment: <em>"Which of these objectives aligns to which course outcome?"</em></li>
+        <li>Add or adjust to fill gaps in coverage.</li>
+      </ol>
+      <div class="prompt-box">
+        "Write 4 measurable learning objectives for a class activity where students [describe what they do]. Students are [course level]. Use Bloom's taxonomy action verbs and format each objective as: 'By the end of this activity, students will be able to...'"
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">Are the verbs specific enough to be assessable?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What Bloom's levels are represented? What's missing?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">How do these connect to your course learning outcomes?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Avoid vague verbs like "understand" or "appreciate"</li>
+          <li>Ask for higher-order objectives if the activity is complex</li>
+          <li>Use these to generate a rubric in the same session</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY 5 -->
+<div class="activity act-l1">
+  <div class="act-header">
+    <span class="act-icon">💭</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l1">Level 1 · 10 min</span>
+      <h2 class="act-title">Write Reflection Questions</h2>
+      <p class="act-subtitle">Generate a set of high-quality reflective prompts for any assignment — at the cognitive level you specify.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">Log in to:</span>
+    <span class="tool-chip">gemini.google.com (@uga.edu)</span>
+    <span class="tool-chip">copilot.microsoft.com (MyID)</span>
+    <span class="tool-chip">claude.ai</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Think of an activity students complete — a case study, counseling practice, lab, or field experience.</li>
+        <li>Decide what level of reflection you want: descriptive (what happened?), analytical (why?), or evaluative (so what?).</li>
+        <li>Type the prompt below with your activity and level details.</li>
+        <li>Review: do the questions push thinking beyond surface recall?</li>
+        <li>Ask AI to add one question that connects to a professional standard or code of ethics in your field.</li>
+        <li>Select 3–4 of the best questions for your actual assignment.</li>
+      </ol>
+      <div class="prompt-box">
+        "Generate 6 reflection questions for [course level] students after they [describe the activity]. Include questions at three levels: descriptive (what happened), analytical (why it matters), and evaluative (what they would do differently). Use professional language appropriate for [your field]."
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">Which questions would generate the richest student responses?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">Are any questions too leading or too vague?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">How would you adapt these for your specific context?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Specify the professional context — dietetics, public health, etc.</li>
+          <li>Ask for questions that reference specific course concepts</li>
+          <li>Combine with the rubric activity for a complete assignment package</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY 6 -->
+<div class="activity act-l1">
+  <div class="act-header">
+    <span class="act-icon">📁</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l1">Level 1 · 15 min</span>
+      <h2 class="act-title">Create Sample Case Data</h2>
+      <p class="act-subtitle">Generate realistic fictional patient or client data for case studies, practicum prep, or research methods — no HIPAA concerns.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">Log in to:</span>
+    <span class="tool-chip">gemini.google.com (@uga.edu)</span>
+    <span class="tool-chip">claude.ai</span>
+    <span class="tool-chip">chatgpt.com</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Decide what type of data you need: dietary recall, lab values, app export, food frequency questionnaire, or a full chart note.</li>
+        <li>Describe your fictional patient: age, gender, diagnosis, health literacy level, cultural background, food access situation.</li>
+        <li>Type the prompt below with your specifics.</li>
+        <li>Review for realism — would a real patient present this way?</li>
+        <li>Ask AI to add complexity: <em>"Add a social history that creates a barrier to dietary change."</em></li>
+        <li>Save the case — you have a ready-made teaching case with no de-identification needed.</li>
+      </ol>
+      <div class="prompt-box">
+        "Generate a fictional clinical case for a [course level] nutrition course. Patient: [age, gender, diagnosis, cultural background, food access]. Include: chief complaint, relevant medical history, current medications, a 24-hour dietary recall, and 2 relevant lab values. Make it realistic and educationally useful."
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">Is the case realistic enough for meaningful student practice?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What details would you add from your clinical experience?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What assignment or activity could this case support?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Never input real patient data into any AI tool</li>
+          <li>Ask for multiple cases at once: "Give me 4 cases with different barriers"</li>
+          <li>Ask AI to then generate the discussion questions for each case</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY 7 -->
+<div class="activity act-l1">
+  <div class="act-header">
+    <span class="act-icon">🎵</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l1">Level 1 · 15 min</span>
+      <h2 class="act-title">Make a Course Song on Suno</h2>
+      <p class="act-subtitle">Generate a short, memorable song about a nutrition concept, dietary guideline, or course theme. No musical experience needed.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">You need:</span>
+    <span class="tool-chip">chatgpt.com or claude.ai (for lyrics)</span>
+    <span class="tool-chip">suno.com (free account)</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Go to chatgpt.com or claude.ai. Pick a concept you want students to remember (e.g., the NCP steps, MyPlate, energy balance, the 5 As of behavior change).</li>
+        <li>Ask AI to write lyrics using the prompt below.</li>
+        <li>Copy the lyrics. Go to suno.com and create a free account.</li>
+        <li>Click "Create" → choose "Custom Mode" → paste your lyrics into the lyrics box.</li>
+        <li>In the Style of Music box, type a genre (e.g., "upbeat pop," "country," "hip hop," "jazz").</li>
+        <li>Click Generate. Listen to both versions it produces. Download your favorite.</li>
+        <li>Consider: how would you use this in your course? Icebreaker? Exam review?</li>
+      </ol>
+      <div class="prompt-box">
+        "Write a 60-second song about [concept] for undergraduate nutrition students. Make it catchy and memorable. Use a [genre] style. Include a chorus that repeats the key idea 2–3 times. Keep the language accurate but fun."
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">Were the lyrics accurate? What needed correction?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What concept in your course would this work best for?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What surprised you about what AI produced?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Suno generates two versions — try both before deciding</li>
+          <li>Keep lyrics under 200 words for best results</li>
+          <li>Specify tempo: "slow and clear" works better for complex content</li>
+          <li>Free account gives ~50 songs/month</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY 8 -->
+<div class="activity act-l1">
+  <div class="act-header">
+    <span class="act-icon">🖼️</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l1">Level 1 · 15 min</span>
+      <h2 class="act-title">Image Generation: One Prompt, Multiple Tools</h2>
+      <p class="act-subtitle">Run the same prompt through 2–3 AI image generators and compare how differently they interpret it.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">Try any two:</span>
+    <span class="tool-chip">imagefx.google.com (@uga.edu)</span>
+    <span class="tool-chip">copilot.microsoft.com (MyID)</span>
+    <span class="tool-chip">ideogram.ai (free)</span>
+    <span class="tool-chip">adobe.com/firefly (free)</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Write one descriptive image prompt relevant to your course — see example below.</li>
+        <li>Log in to the first image tool using your @uga.edu account (Google ImageFX or Copilot).</li>
+        <li>Paste your prompt and generate an image. Save or screenshot it.</li>
+        <li>Open a second tool (Ideogram or Firefly — both have free tiers). Paste the exact same prompt.</li>
+        <li>Compare the two images: How do they differ in representation, accuracy, and tone?</li>
+        <li>Consider: Which image would be appropriate to use in course materials? What concerns do you notice about bias or representation?</li>
+      </ol>
+      <div class="prompt-box">
+        "A community dietitian working with a diverse group of families at a food pantry in an urban neighborhood. The dietitian is conducting a cooking demonstration. Photorealistic, warm natural lighting, professional setting."
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">How did the two images differ in who they depicted?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What assumptions did each model make that you didn't specify?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What are the equity implications of using AI-generated images in education?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Google ImageFX works best with your @uga.edu account</li>
+          <li>Be explicit about diversity — AI defaults to biased representations</li>
+          <li>Check AI image policies before using in published course materials</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LEVEL 2 ══════════ -->
+<div class="level-divider" id="level2">
+  <div class="level-badge lb-l2">● Level 2 · Building Tools · New Platforms Required</div>
+</div>
+
+<!-- ACTIVITY 9 -->
+<div class="activity act-l2">
+  <div class="act-header">
+    <span class="act-icon">🎙️</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l2">Level 2 · 15–20 min</span>
+      <h2 class="act-title">NotebookLM: Make a Course Podcast</h2>
+      <p class="act-subtitle">Upload your course materials and generate an AI-hosted podcast overview your students can listen to for review.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">You need:</span>
+    <span class="tool-chip">notebooklm.google.com (sign in with @uga.edu)</span>
+    <span class="tool-chip">1–5 PDF readings or documents</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Go to notebooklm.google.com and sign in with your @uga.edu Google account.</li>
+        <li>Click "+ New Notebook." Give it a name (e.g., your course name).</li>
+        <li>Click "+ Add Source." Upload 1–5 PDFs — course readings, syllabi, handouts, or articles. (Tip: start with just one to test.)</li>
+        <li>Wait for NotebookLM to process the documents (1–2 minutes).</li>
+        <li>On the right panel, click "Audio Overview" → then click "Generate."</li>
+        <li>Listen to the 10–15 minute podcast it creates. Note any inaccuracies.</li>
+        <li>Try asking it a question in the chat: <em>"What are the three most important concepts in these readings?"</em></li>
+        <li>Click "Share" to get a link you can post in eLC for students.</li>
+      </ol>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">How accurate was the podcast summary? What did it miss?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">How could students use this as a study tool?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What assignment could you pair this with? (e.g., fact-check the podcast)</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Works best with 2–4 focused documents on a single topic</li>
+          <li>The chat Q&amp;A is often more useful than the podcast alone</li>
+          <li>Have students find 2 errors in the podcast as a homework assignment</li>
+          <li>You can customize the podcast focus with a "guide" prompt before generating</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY 10 -->
+<div class="activity act-l2">
+  <div class="act-header">
+    <span class="act-icon">🤖</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l2">Level 2 · 20–25 min</span>
+      <h2 class="act-title">Build a Course Bot</h2>
+      <p class="act-subtitle">Create a custom AI persona — a stakeholder, practice client, or study guide — that students interact with as part of an assignment.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">You need:</span>
+    <span class="tool-chip">claude.ai (Claude Projects)</span>
+    <span class="tool-chip">or chatgpt.com (CustomGPT)</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps — Using Claude Projects</h3>
+      <ol class="steps">
+        <li>Go to claude.ai and sign in. Click "Projects" in the left sidebar → "New Project."</li>
+        <li>Name your project (e.g., "WIC Client Bot — FDNS 4500").</li>
+        <li>Click "Project Instructions" and paste your system prompt (see example below).</li>
+        <li>Test it: type a question a student might ask and see how it responds.</li>
+        <li>Refine: if the response is too helpful or off-character, update the instructions and test again.</li>
+        <li>Share the project link with students along with assignment directions explaining what they should ask and what they should document.</li>
+      </ol>
+      <div class="prompt-box">
+        "You are Maria, a 28-year-old WIC participant in Athens, GA. You have a 6-month-old baby, limited English proficiency, and work two part-time jobs. You have concerns about affording healthy food but are motivated to feed your baby well. Answer questions from a nutrition student who is practicing a first counseling session. Stay in character. Do not offer solutions unless directly asked — respond as a real client would."
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">Did the bot stay in character? What made it break?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What would students learn from this interaction?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What course objective does this bot practice?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>The more specific the persona, the more useful the practice</li>
+          <li>Add: "Do not break character under any circumstances"</li>
+          <li>Have students submit a transcript + reflection as the deliverable</li>
+          <li>Create 3–4 different personas for group assignments</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY 11 -->
+<div class="activity act-l2">
+  <div class="act-header">
+    <span class="act-icon">🗺️</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l2">Level 2 · 15 min</span>
+      <h2 class="act-title">Make a Mind Map with Napkin.ai</h2>
+      <p class="act-subtitle">Turn a course concept into a visual mind map in seconds — then share alongside your NotebookLM notebook as a study package.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">You need:</span>
+    <span class="tool-chip">napkin.ai (free account)</span>
+    <span class="tool-chip">claude.ai or chatgpt.com (for outline)</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>In Claude or ChatGPT, generate a hierarchical outline of your topic using the prompt below.</li>
+        <li>Copy the outline text.</li>
+        <li>Go to napkin.ai and create a free account.</li>
+        <li>Click "New Napkin" → paste your outline into the text box.</li>
+        <li>Click the diagram icon (✦) that appears — Napkin auto-generates a visual diagram.</li>
+        <li>Choose your preferred style (mind map, flowchart, hierarchy).</li>
+        <li>Click "Share" to get a public link — post it in eLC alongside your NotebookLM notebook.</li>
+      </ol>
+      <div class="prompt-box">
+        "Create a detailed hierarchical outline of [your topic] suitable for a [course level] nutrition course. Include main categories, subcategories, and 2–3 key points under each. Use simple, clear language. Format as a nested list."
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">Does the visual map match how you teach this concept?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">How would students use this map differently than a text outline?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What other tools (NotebookLM, slides) could pair with this?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Whimsical.com is a good alternative with more control</li>
+          <li>Share the map + NotebookLM notebook link as a pre-exam study kit</li>
+          <li>Have students add 3 nodes to the map as a discussion activity</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LEVEL 3 ══════════ -->
+<div class="level-divider" id="level3">
+  <div class="level-badge lb-l3">● Level 3 · Advanced · Interactive & HTML Outputs</div>
+</div>
+
+<!-- ACTIVITY 12 -->
+<div class="activity act-l3">
+  <div class="act-header">
+    <span class="act-icon">🌐</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l3">Level 3 · 20–30 min</span>
+      <h2 class="act-title">Build a Mini Website or Resource Page</h2>
+      <p class="act-subtitle">Ask Claude to generate a complete single-file HTML page — a course module, case summary, or student reference guide — and view it live.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">You need:</span>
+    <span class="tool-chip">claude.ai (best for HTML artifacts)</span>
+    <span class="tool-chip">netlify.com/drop (to share it)</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps</h3>
+      <ol class="steps">
+        <li>Go to claude.ai and sign in. Start a new conversation.</li>
+        <li>Type the prompt below with your content idea.</li>
+        <li>Claude will generate HTML code AND render a live preview in the sidebar — click the preview tab to see it.</li>
+        <li>If you want to change something, just type: <em>"Change the header color to navy and add a section on..."</em></li>
+        <li>When satisfied, click the download icon to save the HTML file to your computer.</li>
+        <li>Go to netlify.com/drop — drag your HTML file onto the page. You get a live URL in 30 seconds.</li>
+        <li>Share that URL in your slides, eLC, or via QR code.</li>
+      </ol>
+      <div class="prompt-box">
+        "Build a single-file HTML reference page for [audience] covering [topic]. Include: a clear header, expandable sections for each main point, a summary box, and a 'Key Takeaways' section at the bottom. Make it clean, professional, and easy to read on a phone. Show it as a live artifact."
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">What content in your course would benefit from an interactive reference page?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">How does this compare to a PDF handout for student use?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">What would you want to change that you couldn't figure out how to do?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Always say "show as a live artifact" — Claude renders it in the sidebar</li>
+          <li>Netlify Drop links expire — use GitHub Pages for a permanent URL</li>
+          <li>Ask Claude to add a QR code to any external links</li>
+          <li>You can upload a Word doc and ask Claude to turn it into a web page</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITY 13 -->
+<div class="activity act-l3">
+  <div class="act-header">
+    <span class="act-icon">🖥️</span>
+    <div class="act-meta">
+      <span class="act-tag tag-l3">Level 3 · 20–30 min</span>
+      <h2 class="act-title">Make Slides with AI — Tool Comparison</h2>
+      <p class="act-subtitle">Generate a presentation using an AI slide tool and compare it to what you'd build manually — a revealing exercise in AI's strengths and limits.</p>
+    </div>
+  </div>
+  <div class="tools-bar">
+    <span class="tools-label">Try one:</span>
+    <span class="tool-chip">gamma.app (free)</span>
+    <span class="tool-chip">canva.com → Magic Design (free)</span>
+    <span class="tool-chip">tome.app (free)</span>
+    <span class="tool-chip">beautiful.ai (trial)</span>
+  </div>
+  <div class="act-body">
+    <div class="steps-col">
+      <h3>Steps — Using Gamma (recommended start)</h3>
+      <ol class="steps">
+        <li>Go to gamma.app and create a free account.</li>
+        <li>Click "Create New" → "Generate." Choose "Presentation."</li>
+        <li>Type your topic and audience in the prompt box (see example below).</li>
+        <li>Select a theme → click "Generate." Gamma creates 8–12 slides in about 30 seconds.</li>
+        <li>Review each slide: Is the content accurate? Is anything missing or wrong?</li>
+        <li>Click any text to edit it directly. Add or remove slides as needed.</li>
+        <li>Click "Export" → "PowerPoint" to download an editable .pptx file.</li>
+        <li>Compare: How much time did this save vs. building from scratch? What still required your expertise?</li>
+      </ol>
+      <div class="prompt-box">
+        Topic: "Food insecurity screening in clinical dietetics practice" Audience: "2nd-year dietetic interns" Format: "10 slides, include key statistics, one case example, and a discussion question on each slide"
+      </div>
+    </div>
+    <div class="reflect-col">
+      <h3>Reflect</h3>
+      <div class="reflect-q">What did AI get factually wrong or oversimplify?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">How long would this have taken you to build manually?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="reflect-q">Would you use this tool again? What for?</div>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div>
+      <div class="tips-box">
+        <h4>Tips</h4>
+        <ul>
+          <li>Gamma exports to PowerPoint — you're not locked into their platform</li>
+          <li>Be specific in your prompt: audience, tone, number of slides, what to include</li>
+          <li>Always fact-check statistics before using in class</li>
+          <li>Canva's AI works well if you already use Canva for other things</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+</body>
+</html>
